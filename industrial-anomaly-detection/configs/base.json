@@ -20,5 +20,22 @@
   "output": {
     "artifacts_directory": "artifacts",
     "results_directory": "results"
+  },
+  "swat_v2": {
+    "seeds": [42, 43, 44],
+    "sequence_length": 30,
+    "window_stride": 60,
+    "validation_stride": 15,
+    "batch_size": 256,
+    "learning_rate": 0.001,
+    "max_epochs": 8,
+    "early_stopping_patience": 2,
+    "d_models": [32, 64],
+    "num_layers": 2,
+    "categorical_persistence_bias": 4.0,
+    "scale_floor": 0.000001,
+    "top_k": 5,
+    "quantile": 0.99,
+    "torch_threads": 4
   }
 }

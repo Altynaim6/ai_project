@@ -37,11 +37,12 @@ def build_graph(preprocessing):
 
 
 class SwatGraphForecaster(MixedForecastTransformer):
-    def __init__(self, graph, temporal):
+    def __init__(self, graph, temporal, d_model=16, num_layers=1, sequence_length=30):
         sensors = len(graph["sensor_columns"])
         actuators = len(graph["actuator_columns"])
         super().__init__(num_numeric=sensors, num_binary=actuators, state_classes=3,
-                         one_hot_input=True, d_model=16, num_layers=1)
+                         one_hot_input=True, d_model=d_model, num_layers=num_layers,
+                         sequence_length=sequence_length)
         self.model_config = {"graph": graph, "temporal": temporal}
         self.sensors = sensors
         self.temporal = temporal
@@ -53,7 +54,7 @@ class SwatGraphForecaster(MixedForecastTransformer):
         self.register_buffer("adjacency", inverse[:, None] * adjacency * inverse[None, :])
         self.node_projection = nn.Linear(4, 4)
         self.graph_projection = nn.Linear(8, 4)
-        self.input_projection = nn.Linear(size * 4, 16)
+        self.input_projection = nn.Linear(size * 4, d_model)
         if not temporal:
             del self.encoder
 
